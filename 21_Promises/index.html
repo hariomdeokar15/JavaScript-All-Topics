@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fetch data from jsonplaceholder</title>
+</head>
+
+<body>
+  <button class="btn" onclick="loadUser()">LoadUser</button>
+  <ul id="userList"></ul>
+
+  <script>
+    function loadUser() {
+      fetch("https://jsonplaceholder.typicode.com/users")
+        .then(response => response.json())
+        .then((users) => {
+          const list = document.getElementById("userList");
+          let li = document.createElement("li");
+          li.innerHTML = "";
+
+          users.map((user) => {
+            li.textContent = `${user.name} - ${user.email}`;
+            list.appendChild(li)
+          });
+        }).catch((error) => {
+          console.log("failed to load data");
+        })
+    }
+  </script>
+
+</body>
+
+</html>

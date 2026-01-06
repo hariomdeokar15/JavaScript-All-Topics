@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Axious Data</title>
+</head>
+
+<body>
+  <div>
+    <form id="userForm">
+      <label>Name</label>
+      <input type="text" name="userName" placeholder="enter your name" />
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("userForm");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const userName = e.target.name.value;
+
+      fetch("https://658a9e6eba789a9622376c33.mockapi.io/users", {
+        method: "POST",
+        headers: {
+          "content-Type": "application-json"
+        },
+        body: JSON.stringify({ userName })
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          e.target.reset();
+          alert("Data submitted successfully")
+        })
+        .catch((err) => {
+          console.error(err);
+          alert("failed to send data");
+        });
+    })
+  </script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+</body>
+
+</html>

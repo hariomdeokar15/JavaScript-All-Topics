@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>User Carousel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<h2>User Carousel</h2>
+
+<div class="carousel-wrapper">
+  <button id="prev">❮</button>
+
+  <div class="carousel">
+    <div class="carousel-track" id="track"></div>
+  </div>
+
+  <button id="next">❯</button>
+</div>
+
+<!-- Modal -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <button class="close" id="close">✖</button>
+    <img id="modalImg" />
+    <h3 id="modalName"></h3>
+    <p id="modalEmail"></p>
+    <p id="modalPhone"></p>
+    <p id="modalCompany"></p>
+  </div>
+</div>
+
+<script src="script2.js"></script>
+</body>
+</html>

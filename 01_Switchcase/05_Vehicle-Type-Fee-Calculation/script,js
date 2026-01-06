@@ -1,0 +1,20 @@
+
+function tollCalculator(vehicalType) {
+  let toll = 0
+  switch (vehicalType) {
+    case 'bike':
+      toll = 100;
+      break;
+    case 'car':
+      toll = 200;
+      break;
+    case 'truck':
+      toll = 300;
+      break;
+    default:
+      console.log('Enter a correct vehical');
+
+  }
+  return toll;
+}
+console.log(tollCalculator('car'));
